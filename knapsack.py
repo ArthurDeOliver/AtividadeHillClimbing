@@ -17,6 +17,26 @@ def _knapsack_constants(dim):
     return GANHOS, PESOS, CAPACIDADE_MAXIMA
 
 
+# GERAR VIZINHOS 
+def gerar_vizinhos_knapsack(solucao, dim=20):
+    vizinhos = []
+    for i in range(dim):
+        v = solucao.copy()
+        v[i] = 1 - v[i]  # troca 0↔1
+        _, _, valido = knapsack(v, dim)
+        if valido:
+            vizinhos.append(v)
+    return vizinhos
+
+# SOLUÇÃO INICIAL ALEATÓRIA 
+import random
+def solucao_aleatoria_factivel(dim=20, p=0.3):
+    # tenta até achar uma que respeite a capacidade
+    while True:
+        s = [1 if random.random() < p else 0 for _ in range(dim)]
+        if knapsack(s, dim)[2]:
+            return s
+
 def knapsack(solution, dim=20):
     """
     Avalia uma solução candidata para o problema da mochila.
